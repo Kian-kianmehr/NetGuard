@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b12"><title>AI Stack Brief — Daily Intelligence</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="#"><span class="mark">A</span> AI STACK BRIEF</a><div class="top-right"><span class="live-dot"></span> LIVE NEWS <span id="today"></span><button id="refresh" class="refresh">↻ Refresh</button></div></header>
+<main>
+<section class="hero"><div class="eyebrow">JENSEN HUANG’S FIVE-LAYER AI STACK</div><h1>Follow the layers.<br><span>Understand the AI boom.</span></h1><p>A daily pulse on the technologies, companies and infrastructure building the AI economy — from power generation to applications.</p></section>
+<section class="stack" id="stack">
+<button class="layer active" data-layer="all"><span class="num">00</span><span class="layer-name">All layers</span><span class="layer-desc">The full AI stack</span><span class="arrow">↗</span></button>
+<button class="layer" data-layer="energy"><span class="num">01</span><span class="layer-name">Energy</span><span class="layer-desc">Power · Grid · Nuclear · Cooling</span><span class="arrow">↗</span></button>
+<button class="layer" data-layer="chips"><span class="num">02</span><span class="layer-name">Chips</span><span class="layer-desc">GPU · Semiconductors · HBM</span><span class="arrow">↗</span></button>
+<button class="layer" data-layer="infrastructure"><span class="num">03</span><span class="layer-name">Infrastructure</span><span class="layer-desc">Data centers · Networking · Cloud</span><span class="arrow">↗</span></button>
+<button class="layer" data-layer="models"><span class="num">04</span><span class="layer-name">Models</span><span class="layer-desc">Foundation models · Training · Inference</span><span class="arrow">↗</span></button>
+<button class="layer" data-layer="applications"><span class="num">05</span><span class="layer-name">Applications</span><span class="layer-desc">AI products · Agents · Robotics</span><span class="arrow">↗</span></button>
+</section>
+<section class="news-head"><div><div class="eyebrow">DAILY INTELLIGENCE</div><h2 id="feed-title">Top stories across the AI stack</h2></div><div class="meta"><span id="count">Loading headlines…</span><span>·</span><span>Google News RSS</span></div></section>
+<div id="status" class="status">Fetching recent headlines from news sources…</div>
+<section id="news" class="news"></section>
+<footer><span>AI STACK BRIEF</span><span>Five-layer framework popularized by Jensen Huang · Headlines via Google News RSS</span><span>Auto-refresh on page load</span></footer>
+</main><script src="app.js"></script></body></html>
