@@ -288,14 +288,23 @@ def _build_censorship_snapshot() -> dict[str, Any]:
     timeout = httpx.Timeout(15.0, connect=5.0)
     try:
         with httpx.Client(timeout=timeout, follow_redirects=True) as client:
-            domains = _read_view(
+            domains = _read_view_all(
                 client, project_url, key, "censored_domains",
-                {"select": "*", "order": "confirmed_measurements.desc,last_observed_at.desc", "limit": "5000"},
+                {
+                    "select": "*",
+                    "order": "confirmed_measurements.desc,last_observed_at.desc,domain.asc",
+                },
+                page_size=1000,
+                max_rows=12000,
             )
-            test_domains = _read_view(
+            test_domains = _read_view_all(
                 client, project_url, key, "censorship_test_domains",
-                {"select": "domain,category_code,category_description,source_url,updated_at",
-                 "order": "domain.asc", "limit": "2000"},
+                {
+                    "select": "domain,category_code,category_description,source_url,updated_at",
+                    "order": "domain.asc",
+                },
+                page_size=1000,
+                max_rows=12000,
             )
             runs = _read_view(
                 client, project_url, key, "censorship_sync_runs",
